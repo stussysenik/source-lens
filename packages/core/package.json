@@ -1,0 +1,29 @@
+{
+  "name": "@source-lens/core",
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "source-map-js": "^1.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stussysenik/source-lens.git",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  }
+}

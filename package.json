@@ -1,0 +1,30 @@
+{
+  "name": "source-lens",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "fixtures/*"],
+  "scripts": {
+    "build": "pnpm --filter './packages/*' run build",
+    "dev": "pnpm --filter react-app run dev",
+    "typecheck": "pnpm --filter './packages/*' exec tsc --noEmit",
+    "test": "vitest run",
+    "release": "multi-semantic-release",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.0.0",
+    "@commitlint/config-conventional": "^19.0.0",
+    "@semantic-release/changelog": "^6.0.0",
+    "@semantic-release/git": "^10.0.0",
+    "@types/node": "^25.5.2",
+    "husky": "^9.0.0",
+    "multi-semantic-release": "^3.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  }
+}
