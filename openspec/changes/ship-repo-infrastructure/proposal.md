@@ -1,7 +1,7 @@
 # Proposal: Ship Repo Infrastructure
 
 **Change ID:** `ship-repo-infrastructure`
-**Status:** Proposed
+**Status:** Applied
 **Date:** 2026-04-05
 **Depends on:** `implement-phase1-foundation` (applied)
 

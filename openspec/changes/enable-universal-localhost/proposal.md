@@ -1,7 +1,7 @@
 # Proposal: Enable Universal Localhost Inspection
 
 **Change ID:** `enable-universal-localhost`
-**Status:** Proposed
+**Status:** Applied
 **Date:** 2026-04-05
 **Depends on:** `ship-repo-infrastructure` (proposed), `implement-phase1-foundation` (applied)
 **Design Spec Ref:** `docs/superpowers/specs/2026-04-04-source-lens-design.md` — expands beyond Vite-only surface

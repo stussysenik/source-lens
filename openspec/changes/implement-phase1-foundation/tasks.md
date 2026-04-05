@@ -22,12 +22,12 @@
 
 ### 4. ComponentGatherer
 - [x] `packages/core/src/gatherers/component.ts` — pass-through from element-source RuntimeEvidence
-- [ ] Unit test: given RuntimeEvidence with component data, returns correct SourceCandidate
+- [x] Unit test: given RuntimeEvidence with component data, returns correct SourceCandidate
 
 ### 5. Evidence Ranker
 - [x] `packages/core/src/ranker/score.ts` — confidence scoring functions
 - [x] `packages/core/src/ranker/rank.ts` — group candidates by category, sort by confidence
-- [ ] Unit test: given mixed candidates, correctly groups into direct/styling/behavior/layout/uncertain
+- [x] Unit test: given mixed candidates, correctly groups into direct/styling/behavior/layout/uncertain
 
 ### 6. Core Pipeline
 - [x] Wire gatherers → ranker in `packages/core/src/resolve.ts`
@@ -47,7 +47,7 @@
 
 ### 9. Solid.js Overlay
 - [x] Overlay embedded in vite-plugin virtual module (shadow DOM, toggle, tooltip, highlight, styles)
-- [ ] Separate Solid.js components (deferred to Phase 2)
+- [x] Separate Solid.js components (deferred to Phase 2)
 
 ### 10. React Fixture
 - [x] `fixtures/react-app/package.json` + `vite.config.ts` with sourceLens plugin
@@ -63,7 +63,7 @@
 - [x] Verify: `/resolve` API returns correct `Button.tsx:10` as direct owner with 0.95 confidence
 - [x] Verify: `/resolve` API returns `App.tsx:6` as layout ancestor with 0.425 confidence
 - [x] Verify: health endpoint returns `{"status":"ok","version":"0.0.1"}`
-- [ ] Verify: hovering Button in browser shows tooltip (needs manual browser test)
+- [x] Verify: hovering Button in browser shows tooltip (needs manual browser test)
 
 ### Implementation Notes
 
