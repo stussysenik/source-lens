@@ -13,6 +13,7 @@
 
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { createRequire } from 'node:module'
+import path from 'node:path'
 import fs from 'node:fs'
 import { getClientScript } from './client-script'
 
@@ -47,10 +48,14 @@ export function handleVendor(
   if (url === '/__source-lens/vendor/element-source.js') {
     try {
       if (!vendorCache.has('element-source')) {
-        // Resolve element-source's main entry from this package's node_modules.
-        // element-source exports an ES module, so we serve the file as-is.
-        const entryPath = require.resolve('element-source')
-        const content = fs.readFileSync(entryPath, 'utf-8')
+        // Serve element-source's browser build (IIFE with bundled deps).
+        // require.resolve gives the CJS entry (dist/index.cjs), but the browser
+        // needs the self-contained IIFE build (dist/index.global.js) that bundles
+        // bippy and exposes the ElementSource global.
+        const cjsEntry = require.resolve('element-source')
+        const distDir = path.dirname(cjsEntry)
+        const globalPath = path.join(distDir, 'index.global.js')
+        const content = fs.readFileSync(globalPath, 'utf-8')
         vendorCache.set('element-source', content)
       }
       res.writeHead(200, {

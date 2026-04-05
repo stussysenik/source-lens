@@ -6,6 +6,7 @@ Source Lens is a local dev companion that maps live DOM back to original source 
 
 ## Table of Contents
 
+- [Installation](#installation)
 - [Quick Start](#quick-start)
 - [What It Does](#what-it-does)
 - [How It Works](#how-it-works)
@@ -24,9 +25,66 @@ Source Lens is a local dev companion that maps live DOM back to original source 
 
 ---
 
+## Installation
+
+### From git (recommended for now)
+
+```bash
+git clone https://github.com/anthropics/source-lens.git
+cd source-lens
+pnpm install
+
+# Build the CLI
+cd packages/cli
+node build.mjs
+
+# Option A: Link globally (use from anywhere)
+npm link
+source-lens --help
+
+# Option B: Run directly
+node dist/bin.js http://localhost:3000
+```
+
+After linking, `source-lens` is available as a global command in any terminal.
+
+### Quick usage (after install)
+
+```bash
+# Point at any running dev server
+source-lens http://localhost:3000
+
+# Auto-discover running dev servers
+source-lens --discover
+
+# Customize
+source-lens http://localhost:5173 --editor vscode --port 8888
+```
+
+Then open the proxy URL (default `http://localhost:9876`), press **Ctrl+Shift+L** or click the floating lens icon, and hover any element.
+
+### Options
+
+| Flag | Default | Description |
+|------|---------|-------------|
+| `--port <number>` | `9876` | Proxy port |
+| `--editor <name>` | `zed` | Editor: `zed`, `vscode`, `cursor` |
+| `--no-open` | — | Don't auto-open browser |
+| `--discover` | — | Scan for running dev servers |
+
+---
+
 ## Quick Start
 
-### Mode 1: Vite Plugin (deep integration)
+### Mode 1: Universal Proxy (zero config, any app)
+
+```bash
+source-lens http://localhost:3000
+```
+
+No config files, no plugins. Works with React, Svelte, Vue, or any framework that runs on localhost. The proxy injects Source Lens automatically.
+
+### Mode 2: Vite Plugin (deep integration)
 
 ```typescript
 // vite.config.ts
@@ -38,15 +96,6 @@ export default defineConfig({
 ```
 
 Start your dev server. Press `Ctrl+Shift+L` or click the floating lens icon. Hover any element.
-
-### Mode 2: Universal Proxy (any localhost app)
-
-```bash
-npx source-lens http://localhost:3000
-npx source-lens --discover  # scan for running dev servers
-```
-
-No config files, no plugins. Works with any dev server that serves source maps.
 
 ## What It Does
 

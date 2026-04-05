@@ -33,12 +33,12 @@ export function injectIntoHTML(html: string, options: InjectOptions): string {
 
   const injection = [
     '<!-- Source Lens Proxy -->',
-    // element-source served from proxy vendor endpoint
-    '<script type="module" src="/__source-lens/vendor/element-source.js"></script>',
-    // Client runtime as inline script — calls init() with proxy options
-    `<script type="module">`,
-    `import { resolveElementInfo } from '/__source-lens/vendor/element-source.js';`,
-    `window.__sourceLensResolveElementInfo = resolveElementInfo;`,
+    // element-source served as IIFE (global build with bundled deps).
+    // Exposes ElementSource global — no bare module imports needed.
+    '<script src="/__source-lens/vendor/element-source.js"></script>',
+    // Bridge: expose resolveElementInfo on window for the client runtime
+    `<script>`,
+    `window.__sourceLensResolveElementInfo = (typeof ElementSource !== 'undefined' && ElementSource.resolveElementInfo) || function() { return Promise.resolve(null); };`,
     `window.__sourceLensOptions = ${optionsJSON};`,
     `</script>`,
     `<script src="/__source-lens/client.js" defer></script>`,

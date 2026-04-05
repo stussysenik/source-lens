@@ -163,6 +163,14 @@ export async function createSourceLensProxy(options: ProxyOptions): Promise<Prox
     if (handleAPI(req, res, apiOptions)) return
 
     // 3. Everything else -> proxy to target
+    // Strip conditional request headers so the target always returns a full
+    // HTML response (200) instead of 304. Without this, the browser uses its
+    // cached HTML which may have stale or missing Source Lens injection.
+    const accept = req.headers['accept'] || ''
+    if (accept.includes('text/html')) {
+      delete req.headers['if-none-match']
+      delete req.headers['if-modified-since']
+    }
     proxy.web(req, res)
   })
 

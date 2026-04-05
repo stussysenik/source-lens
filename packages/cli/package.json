@@ -1,24 +1,35 @@
 {
-  "name": "@source-lens/cli",
+  "name": "source-lens",
   "version": "0.0.1",
+  "description": "Inspect any localhost app — click any element, jump to its source file",
   "type": "module",
   "bin": {
-    "source-lens": "./src/bin.ts"
+    "source-lens": "./dist/bin.js"
   },
   "exports": {
     ".": {
-      "types": "./src/index.ts",
-      "import": "./src/index.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
-    "typecheck": "tsc --noEmit"
+    "build:bundle": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build:bundle"
   },
   "dependencies": {
-    "@source-lens/proxy": "workspace:*"
+    "element-source": "^0.0.5",
+    "http-proxy": "^1.18.1",
+    "source-map-js": "^1.2.0"
   },
   "devDependencies": {
+    "@source-lens/proxy": "workspace:*",
+    "@types/http-proxy": "^1.17.15",
+    "esbuild": "^0.24.0",
     "typescript": "^5.7.0"
   }
 }
